@@ -25,10 +25,7 @@ function execute() {
     }
     if (list.length === 0) {
         list = [
-            { title: "Tập Mới Hôm Nay", input: "/?today=1", script: "search.js" },
-            { title: "Đang Cập Nhật", input: "/?status=ongoing", script: "search.js" },
-            { title: "Hoàn Thành", input: "/?status=completed", script: "search.js" },
-            { title: "Lịch Phim", input: "/lich-phim", script: "search.js" }
+            { title: "Khám Phá", input: "/", script: "search.js" }
         ];
     }
     return Response.success(list);

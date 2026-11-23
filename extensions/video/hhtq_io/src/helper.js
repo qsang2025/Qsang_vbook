@@ -40,7 +40,7 @@ function parseFilmCard(el) {
 
     var link = absUrl(href).replace(/\/+$/, "");
     var name = "";
-    var titleEl = safeFirst(el.select("h3, h4, .film-title, .card-title, .title"));
+    var titleEl = safeFirst(el.select("h2, h3, h4, .film-title, .card-title, .title"));
     if (titleEl !== null) name = cleanText(titleEl.text());
     if (!name) name = cleanText(a.attr("title"));
 
@@ -162,6 +162,10 @@ function resolveStreamrptPlayer(playerUrl, referer) {
     var html = "";
     try { html = String(r.res.text() || ""); } catch (e2) { return null; }
     if (!html) return null;
+    var direct = html.match(/data-stream-url="([^"]+\.(?:m3u8|mp4)[^"]*)"/i);
+    if (direct && direct[1]) {
+        return { stream: direct[1].replace(/&amp;/g, "&"), referer: referer || BASE_URL + "/" };
+    }
     var m = html.match(/data-obf="([^"]+)"/i);
     if (!m || !m[1]) return null;
     var decoded = "";
