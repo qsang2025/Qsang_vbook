@@ -24,13 +24,8 @@ function execute(query, page) {
     var doc = null;
     var b = Engine.newBrowser();
     try {
-        b.launch(BASE_URL + "/", 15000);
-        for (var t0 = 0; t0 < 8; t0++) {
-            sleep(1000);
-            doc = b.html(6000);
-            if (doc && !isGateDoc(doc)) break;
-        }
-        if (!doc || isGateDoc(doc)) {
+        doc = waitPastGate(b, BASE_URL + "/");
+        if (!doc) {
             return Response.error(botGateError(BASE_URL + "/"));
         }
         var js = "(function(){var sels=['input[type=search]','input[name=q]','input[name=keyword]','input[name=key]','input[name=query]','input[name=search]'];var i=null;for(var j=0;j<sels.length;j++){i=document.querySelector(sels[j]);if(i){break;}}if(!i){return 'NOINPUT';}i.value=" + JSON.stringify(q) + ";var f=i.form;if(!f){return 'NOFORM';}f.submit();return 'SUBMITTED';})()";

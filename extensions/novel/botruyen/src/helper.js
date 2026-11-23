@@ -41,20 +41,69 @@ function isGateDoc(doc) {
     return false;
 }
 
+// URL hien tai cua WebView (rong neu khong doc duoc). Dung de biet
+// trinh duyet dang o cong ben thu ba (ngoai botruyen.com) hay da quay
+// ve site — cong botruyen chuyen huong qua ten mien xoay (nghien cuu
+// 228: zairuc -> torbacku -> adeli-msh) nen chi nhin DOM la chua du.
+function browserHref(b) {
+    try {
+        var r = b.callJs("String(location.href)", 4000);
+        return String(r.text() || "");
+    } catch (e) {
+        return "";
+    }
+}
+
+function isBotHref(href) {
+    return String(href || "").indexOf("botruyen.com") !== -1;
+}
+
+// Mo url trong WebView b va cho qua cong chong bot: shell "Loading..."
+// -> ?ch=1 (JWT + sid) -> cong ben thu ba xoay ten mien -> quay ve
+// botruyen.com. Ban v1 chi poll DOM 8 vong nen device test 23/11
+// (muse-main) van ket cong o search/book. Ban v2: poll kem location.href
+// toi ~30 giay; dang o ten mien cong thi cho tiep, ve lai botruyen.com
+// va DOM khong con la trang cong thi xong. Het vong dau ma chua qua
+// thi mo lai url 1 lan (cookie cong co the da duoc set o vong dau).
+// Tra ve doc khi qua cong, null khi khong qua duoc. Khong dong b.
+function waitPastGate(b, url) {
+    var doc = null;
+    var attempt = 0;
+    for (attempt = 0; attempt < 2; attempt++) {
+        try {
+            if (typeof b.launchAsync === "function") {
+                b.launchAsync(url);
+            } else {
+                b.launch(url, 15000);
+            }
+        } catch (e) {
+            return null;
+        }
+        var maxPoll = attempt === 0 ? 24 : 8;
+        var offHost = 0;
+        for (var t = 0; t < maxPoll; t++) {
+            doc = b.html(1200);
+            var href = browserHref(b);
+            if (href && !isBotHref(href)) {
+                offHost = offHost + 1;
+                if (offHost > 18) break;
+                continue;
+            }
+            if (doc && !isGateDoc(doc)) return doc;
+        }
+        if (doc && !isGateDoc(doc)) return doc;
+    }
+    return null;
+}
+
 function fetchBotDoc(url) {
     url = normalizeBotUrl(url);
     if (!url) return { error: "Đường dẫn không hợp lệ." };
     if (typeof Engine !== "undefined" && Engine && Engine.newBrowser) {
         var b = Engine.newBrowser();
-        var doc = null;
         try {
-            b.launch(url, 15000);
-            for (var t = 0; t < 8; t++) {
-                sleep(1000);
-                doc = b.html(6000);
-                if (doc && !isGateDoc(doc)) break;
-            }
-            if (doc && !isGateDoc(doc)) {
+            var doc = waitPastGate(b, url);
+            if (doc) {
                 return { doc: doc };
             }
             return { error: botGateError(url) };
