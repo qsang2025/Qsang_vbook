@@ -1504,7 +1504,7 @@
       "name": "HHTQ IO",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hhtq_io/plugin.zip",
-      "version": 1,
+      "version": 2,
       "source": "https://hhtq.io",
       "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/video/hhtq_io/icon.png",
       "description": "HHTQ IO (hhtq.io) — xem phim hoạt hình 3D Trung Quốc Vietsub & Thuyết Minh, tự động giải iframe embed -> YanHH3D player -> Native HLS/MP4 kèm fallback PhimAPI.",
