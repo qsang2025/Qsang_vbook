@@ -306,6 +306,17 @@
       "locale": "zh_CN"
     },
     {
+      "name": "天涯书库",
+      "author": "MuseAi",
+      "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/tyshu/plugin.zip",
+      "version": 1,
+      "source": "https://www.tyshu.cc",
+      "icon": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/tyshu/icon.png",
+      "description": "天涯书库 — đọc truyện chữ tiếng Trung trên tyshu.cc (kho kinh điển + truyện mạng, 15 thể loại). Chương đọc đủ, không cần đăng nhập. Danh sách thể loại không phân trang (toàn bộ truyện trên 1 trang) và không có ảnh bìa ở danh sách; bìa lấy ở trang chi tiết. Tìm kiếm qua form POST của site — chưa kiểm chứng được từ máy trạm (Cloudflare 403), cần test trên máy thật.",
+      "type": "chinese_novel",
+      "locale": "zh_CN"
+    },
+    {
       "name": "微風小說網",
       "author": "MuseAi",
       "path": "https://raw.githubusercontent.com/qsang2025/Qsang_vbook/main/extensions/chinese_novel/wfxs/plugin.zip",
